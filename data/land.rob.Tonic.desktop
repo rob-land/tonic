@@ -1,0 +1,12 @@
+[Desktop Entry]
+Type=Application
+Name=Tonic
+GenericName=Ear Trainer
+Comment=Functional ear training
+Exec=__INSTALL_PREFIX__/run.sh
+Icon=multimedia-audio-player
+Categories=Education;
+Terminal=false
+StartupNotify=true
+StartupWMClass=land.rob.Tonic
+X-GNOME-UsesNotifications=false

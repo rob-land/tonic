@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<schemalist>
+  <schema id="land.rob.Tonic" path="/land/rob/Tonic/">
+    <key name="current-level" type="i">
+      <default>1</default>
+      <range min="1" max="5"/>
+      <summary>Current practice level</summary>
+      <description>The level the user last practiced at, restored on next launch.</description>
+    </key>
+  </schema>
+</schemalist>
