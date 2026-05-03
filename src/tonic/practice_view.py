@@ -41,30 +41,29 @@ class PracticeView(Gtk.Box):
         self._update_state_indicator("IDLE")
 
     def _build_welcome(self) -> Gtk.Widget:
-        box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=18)
-        box.set_valign(Gtk.Align.CENTER)
-        box.set_halign(Gtk.Align.CENTER)
+        page = Adw.StatusPage(
+            icon_name="multimedia-audio-player",
+            title="Functional Ear Training",
+            description="Identify the note within an established key.",
+        )
 
-        title = Gtk.Label(label="Functional ear training")
-        title.add_css_class("title-1")
+        body = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=18)
+        body.set_halign(Gtk.Align.CENTER)
 
         labels = [f"Level {lvl.number}: {lvl.name}" for lvl in LEVELS]
         self.level_dropdown = Gtk.DropDown.new_from_strings(labels)
         self.level_dropdown.set_selected(self._level_index(self.session.level.number))
-        self.level_dropdown.set_halign(Gtk.Align.CENTER)
 
         start = Gtk.Button(label="Start")
         start.add_css_class("suggested-action")
         start.add_css_class("pill")
-        start.add_css_class("title-2")
-        start.set_size_request(180, 60)
         start.set_halign(Gtk.Align.CENTER)
         start.connect("clicked", self._on_welcome_start)
 
-        box.append(title)
-        box.append(self.level_dropdown)
-        box.append(start)
-        return box
+        body.append(self.level_dropdown)
+        body.append(start)
+        page.set_child(body)
+        return page
 
     @staticmethod
     def _level_index(number: int) -> int:
@@ -84,7 +83,28 @@ class PracticeView(Gtk.Box):
         box.append(self._build_answer_grid())
         box.append(Gtk.Box(vexpand=True))
         box.append(self._build_footer())
+
+        controller = Gtk.ShortcutController()
+        controller.set_scope(Gtk.ShortcutScope.LOCAL)
+        controller.add_shortcut(self._make_shortcut("space", self._shortcut_replay))
+        controller.add_shortcut(self._make_shortcut("s", self._shortcut_skip))
+        box.add_controller(controller)
         return box
+
+    @staticmethod
+    def _make_shortcut(trigger_str: str, callback) -> Gtk.Shortcut:
+        return Gtk.Shortcut.new(
+            Gtk.ShortcutTrigger.parse_string(trigger_str),
+            Gtk.CallbackAction.new(callback),
+        )
+
+    def _shortcut_replay(self, *_) -> bool:
+        self.session.replay_cadence()
+        return True
+
+    def _shortcut_skip(self, *_) -> bool:
+        self.session.skip()
+        return True
 
     def _on_welcome_start(self, _button) -> None:
         chosen = LEVELS[self.level_dropdown.get_selected()]

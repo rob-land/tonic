@@ -81,7 +81,7 @@ Solfege is the default because it maps cleanly to the resolution melodies (which
 - **Resources:** GResource for UI XML and icons
 - **Settings:** GSettings (`land.rob.Tonic.gschema.xml`)
 - **Persistence:** SQLite via stdlib `sqlite3`, stored in `GLib.get_user_data_dir()`
-- **Packaging:** Flatpak (`org.gnome.Platform//47`), with aarch64 build for Linux Mobile
+- **Packaging:** Flatpak (`org.gnome.Platform//50`), with aarch64 build for Linux Mobile
 - **i18n:** gettext
 
 ### Module layout
