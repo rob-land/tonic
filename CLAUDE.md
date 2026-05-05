@@ -4,6 +4,21 @@ Functional ear-training app for GNOME desktop and Linux Mobile. Teaches relative
 
 **Authoritative spec:** [DESIGN.md](DESIGN.md). Read it before making non-trivial changes — roadmap, pedagogy, open questions, and risk register all live there.
 
+## Before making changes
+
+Read [`STYLE_GUIDE.md`](STYLE_GUIDE.md) first when touching any of:
+
+- Meson build files, the Flatpak manifest, or `requirements.txt`
+- Anything under `data/ui/` or `data/icons/`
+- New top-level Python files, or new modules under `src/<pkg>/`
+- Imports — especially `import gi` / `gi.require_version`
+- New launcher / `.in` substitution targets
+
+The five-project unification (banter, clicker, finlit, jamjar, tonic)
+established conventions that drift easily from intuition. The recurring
+slip is reintroducing per-file `gi.require_version` blocks in new
+modules; the launcher (`<project>.in`) is the single declaration site.
+
 ## Stack
 
 - Python 3 + PyGObject (GTK 4 + libadwaita 1)
