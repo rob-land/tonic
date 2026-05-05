@@ -34,6 +34,15 @@ install_data(
   install_dir: datadir / 'glib-2.0' / 'schemas',
 )
 
+install_data(
+  'icons/hicolor/scalable/apps/land.rob.Tonic.svg',
+  install_dir: datadir / 'icons' / 'hicolor' / 'scalable' / 'apps',
+)
+install_data(
+  'icons/hicolor/symbolic/apps/land.rob.Tonic-symbolic.svg',
+  install_dir: datadir / 'icons' / 'hicolor' / 'symbolic' / 'apps',
+)
+
 compile_schemas = find_program('glib-compile-schemas', required: false)
 if compile_schemas.found()
   test(

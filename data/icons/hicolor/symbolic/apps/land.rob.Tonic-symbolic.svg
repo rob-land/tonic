@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Placeholder symbolic icon. Replace with a proper Adwaita-style
+     asset before shipping. -->
+<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16">
+  <g fill="#222222">
+    <path d="M 6 3 V 8 a 2 2 0 0 0 4 0 V 3 h -1 v 5 a 1 1 0 0 1 -2 0 V 3 z"/>
+    <path d="M 7.5 10 V 13 h 1 v -3 z"/>
+    <circle cx="8" cy="13.5" r="1"/>
+  </g>
+</svg>

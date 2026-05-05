@@ -42,7 +42,9 @@ scripts/
 run.sh                       Dev launcher: meson install + run from _install/
 ```
 
-Still deferred per roadmap: stats_view, preferences, `util/async_glue.py`, app icon SVGs, FluidSynth + soundfont packaging inside the Flatpak.
+Still deferred per roadmap: stats_view, preferences, `util/async_glue.py`, FluidSynth + soundfont packaging inside the Flatpak.
+
+App icons exist as placeholder SVGs at `data/icons/hicolor/{scalable,symbolic}/apps/land.rob.Tonic*.svg` — replace with proper Adwaita-style assets before shipping.
 
 Remote: `ssh://git@codeberg.org/robland/Tonic.git` (branch `main`).
 

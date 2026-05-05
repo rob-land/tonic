@@ -77,7 +77,7 @@ scripts/db_healthcheck.py
 run.sh                       Dev launcher: meson install + run
 ```
 
-Still deferred per roadmap: app icon SVGs, stats view, preferences
+Still deferred per roadmap: stats view, preferences
 window, FluidSynth + soundfont packaging inside the Flatpak.
 
 ## More
