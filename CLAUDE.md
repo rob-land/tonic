@@ -13,17 +13,36 @@ Functional ear-training app for GNOME desktop and Linux Mobile. Teaches relative
 ## Layout (current — mid-v0.2)
 
 ```
+meson.build                  Root build (APP_ID, conf, py_conf, subdirs)
+build-aux/flatpak/
+  land.rob.Tonic.json        Flatpak manifest (FluidSynth/soundfont TODO)
+build-all.sh                 Multi-arch flatpak driver
+fix-flatpak-deps.py          Tarball -> wheel patcher
+requirements.txt             Python runtime deps (pyfluidsynth)
+data/
+  meson.build
+  land.rob.Tonic.gschema.xml
+  land.rob.Tonic.desktop.in  i18n.merge_file -> .desktop
+  land.rob.Tonic.metainfo.xml.in
+  ui/
+    meson.build              blueprint-compiler + gnome.compile_resources
+    land.rob.Tonic.gresource.xml
+    *.blp                    Blueprint UI templates
+po/
+  LINGUAS, POTFILES.in, meson.build (no translations yet)
 src/tonic/
+  meson.build                tonic.in launcher + const.py.in + install_sources
+  tonic.in                   Launcher (Meson-substituted)
+  const.py.in                Build-time constants (Meson-substituted)
   __init__.py, __main__.py, main.py, window.py, practice_view.py
-  audio/    theory.py (cadence, resolution, solfege), exercises.py (Levels 1–5), synth.py
-  progress/ session.py (state machine; GObject signals), store.py (SQLite)
-data/       land.rob.Tonic.gschema.xml, land.rob.Tonic.desktop
-data/ui/    *.blp Blueprint UI templates (compiled to .ui at run time)
-scripts/    db_healthcheck.py
-run.sh      compiles .blp -> .ui and the GSettings schema, sets PYTHONPATH=src + GSETTINGS_SCHEMA_DIR, launches python3 -m tonic
+  audio/      theory.py, exercises.py (Levels 1–5), synth.py
+  progress/   session.py (state machine; GObject signals), store.py (SQLite)
+scripts/
+  db_healthcheck.py
+run.sh                       Dev launcher: meson install + run from _install/
 ```
 
-Still deferred per roadmap: `po/`, `meson.build`, GResource bundle, stats_view, preferences, `util/async_glue.py`, app icon SVGs, AppStream metainfo, Flatpak manifest.
+Still deferred per roadmap: stats_view, preferences, `util/async_glue.py`, app icon SVGs, FluidSynth + soundfont packaging inside the Flatpak.
 
 Remote: `ssh://git@codeberg.org/robland/Tonic.git` (branch `main`).
 
@@ -48,7 +67,14 @@ When the user asks to "implement X," check where X sits on the roadmap and scope
 
 ## Conventions
 
-- UI is defined in Blueprint files under `data/ui/*.blp`. `run.sh` compiles them to `.ui` before launch; the Python classes use `@Gtk.Template(filename=…)` to load them. The compiled `.ui` files are gitignored. There is no GResource bundle yet — that arrives with the Meson/Flatpak packaging in a later milestone.
+- UI is defined in Blueprint files under `data/ui/*.blp`. Meson's
+  `blueprint-compiler` custom_target compiles them to `.ui` and
+  `gnome.compile_resources` bundles those into
+  `share/tonic/land.rob.Tonic.gresource`. Templates load via
+  `@Gtk.Template(resource_path="/land/rob/Tonic/ui/<name>.ui")`.
+- `tonic.in` and `const.py.in` are Meson-substituted at build time;
+  the launcher loads the GResource and execs the package. Don't
+  hard-code paths in Python — use `tonic.const`.
 - Audio scheduling goes through `Session._schedule()` (GLib timeouts, cancellable). Don't sleep or block the main loop.
 - The `Session` is a `GObject.GObject` with signals: `state-changed`, `answer-result`, `score-changed`, `round-ready`, `round-complete(degree, user_answer, correct, attempts_count)`, `level-changed(int)`, `advance-suggested(int)`. UI subscribes; session never imports UI; `main.py` wires `round-complete`/`level-changed` into the SQLite `Store`.
 - Pedagogy decisions (resolution-after-correct-only, block-chord cadence, etc.) follow DESIGN.md §8 tentative answers. If you're tempted to change one, check that section first.

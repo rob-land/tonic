@@ -40,9 +40,10 @@ pip install --user pyfluidsynth
 ./run.sh
 ```
 
-`run.sh` compiles the Blueprint UI templates and the GSettings schema,
-sets `PYTHONPATH=src` and
-`GSETTINGS_SCHEMA_DIR`, and launches `python3 -m tonic`.
+`run.sh` runs `meson setup`/`meson install` into `_install/`, then
+launches the installed `tonic` binary with `PYTHONPATH`,
+`GSETTINGS_SCHEMA_DIR`, and `XDG_DATA_DIRS` pointed at the local
+prefix.
 
 Override the soundfont with `TONIC_SOUNDFONT=/path/to.sf2`.
 
@@ -57,18 +58,27 @@ Override the soundfont with `TONIC_SOUNDFONT=/path/to.sf2`.
 ## Project layout
 
 ```
+meson.build                  Root Meson build
+build-aux/flatpak/           Flatpak manifest + generated python3-deps
+build-all.sh                 Multi-arch flatpak driver
+fix-flatpak-deps.py          Tarball -> wheel patcher
+data/
+  meson.build
+  land.rob.Tonic.gschema.xml
+  land.rob.Tonic.desktop.in, land.rob.Tonic.metainfo.xml.in
+  ui/*.blp                   Blueprint templates -> .ui at build
+po/                          Translation infrastructure
 src/tonic/
+  tonic.in                   Launcher (Meson-substituted)
+  const.py.in                Build-time constants
   __init__.py, __main__.py, main.py, window.py, practice_view.py
-  audio/      theory, exercises, synth
-  progress/   session (state machine), store (SQLite)
-data/         GSettings schema, .desktop file
-data/ui/      *.blp Blueprint UI templates
-scripts/      db_healthcheck.py
-run.sh        dev launcher
+  audio/, progress/
+scripts/db_healthcheck.py
+run.sh                       Dev launcher: meson install + run
 ```
 
-Still deferred per roadmap: `po/`, `meson.build`, GResource bundle,
-stats view, preferences window, AppStream metainfo, Flatpak manifest.
+Still deferred per roadmap: app icon SVGs, stats view, preferences
+window, FluidSynth + soundfont packaging inside the Flatpak.
 
 ## More
 

@@ -1,3 +1,3 @@
-APP_ID = "land.rob.Tonic"
-APP_NAME = "Tonic"
-VERSION = "0.1.0"
+"""Tonic — functional ear-training app."""
+
+from tonic.const import APP_ID, APP_NAME, VERSION  # noqa: F401

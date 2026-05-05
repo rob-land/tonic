@@ -1,15 +1,8 @@
-import os
-
 from gi.repository import Adw, Gio, GLib, Gtk
 
 from tonic.audio import theory
 from tonic.audio.exercises import LEVELS, get_level
 from tonic.progress.session import Session
-
-
-_UI_DIR = os.path.normpath(
-    os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "data", "ui")
-)
 
 
 STATE_LABELS = {
@@ -21,7 +14,7 @@ STATE_LABELS = {
 }
 
 
-@Gtk.Template(filename=os.path.join(_UI_DIR, "practice-view.ui"))
+@Gtk.Template(resource_path="/land/rob/Tonic/ui/practice-view.ui")
 class PracticeView(Gtk.Box):
     __gtype_name__ = "PracticeView"
 

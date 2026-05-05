@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>land.rob.Tonic</id>
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>GPL-3.0-or-later</project_license>
+  <name>Tonic</name>
+  <summary>Functional ear training</summary>
+  <description>
+    <p>
+      Tonic teaches relative pitch using the Benbassat method: a brief
+      cadence establishes the key, a single note plays, and you
+      identify which scale degree it is. Resolution plays after a
+      correct answer so your ear hears the gravitational pull of each
+      degree back to the tonic.
+    </p>
+    <p>Features:</p>
+    <ul>
+      <li>Five progressive levels (3,5 → 1,4 → 2,6,7 → chromatic)</li>
+      <li>Auto-advance prompt at ≥10 attempts and ≥90% accuracy</li>
+      <li>Persistent progress in SQLite</li>
+      <li>Adaptive layout for desktop and mobile</li>
+    </ul>
+  </description>
+  <launchable type="desktop-id">land.rob.Tonic.desktop</launchable>
+  <developer_name>Rob</developer_name>
+  <url type="homepage">https://codeberg.org/robland/Tonic</url>
+  <url type="bugtracker">https://codeberg.org/robland/Tonic/issues</url>
+  <content_rating type="oars-1.1"/>
+  <releases>
+    <release version="0.2.0" date="2026-05-05">
+      <description>
+        <p>Levels 1–5, GSettings-backed level persistence, SQLite
+        progress store, HIG polish pass, Blueprint-based UI templates,
+        full Meson + Flatpak packaging.</p>
+      </description>
+    </release>
+  </releases>
+</component>

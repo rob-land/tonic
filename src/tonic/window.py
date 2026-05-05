@@ -1,5 +1,3 @@
-import os
-
 from gi.repository import Adw, Gio, Gtk
 
 from tonic import APP_NAME, VERSION
@@ -7,12 +5,7 @@ from tonic.practice_view import PracticeView
 from tonic.progress.session import Session
 
 
-_UI_DIR = os.path.normpath(
-    os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "data", "ui")
-)
-
-
-@Gtk.Template(filename=os.path.join(_UI_DIR, "window.ui"))
+@Gtk.Template(resource_path="/land/rob/Tonic/ui/window.ui")
 class TonicWindow(Adw.ApplicationWindow):
     __gtype_name__ = "TonicWindow"
 

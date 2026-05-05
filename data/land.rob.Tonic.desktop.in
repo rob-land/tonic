@@ -1,0 +1,13 @@
+[Desktop Entry]
+Type=Application
+Name=Tonic
+GenericName=Ear Trainer
+Comment=Functional ear training using the Benbassat method
+Exec=tonic
+Icon=land.rob.Tonic
+Categories=Education;Audio;
+Keywords=ear training;solfege;music theory;intervals;
+Terminal=false
+StartupNotify=true
+StartupWMClass=land.rob.Tonic
+X-GNOME-UsesNotifications=false
