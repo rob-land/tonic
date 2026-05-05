@@ -1,8 +1,15 @@
+import os
+
 from gi.repository import Adw, Gio, GLib, Gtk
 
 from tonic.audio import theory
 from tonic.audio.exercises import LEVELS, get_level
 from tonic.progress.session import Session
+
+
+_UI_DIR = os.path.normpath(
+    os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "data", "ui")
+)
 
 
 STATE_LABELS = {
@@ -14,22 +21,52 @@ STATE_LABELS = {
 }
 
 
+@Gtk.Template(filename=os.path.join(_UI_DIR, "practice-view.ui"))
 class PracticeView(Gtk.Box):
+    __gtype_name__ = "PracticeView"
+
+    stack:           Gtk.Stack    = Gtk.Template.Child()
+    level_dropdown:  Gtk.DropDown = Gtk.Template.Child()
+    welcome_start:   Gtk.Button   = Gtk.Template.Child()
+    key_label:       Gtk.Label    = Gtk.Template.Child()
+    level_label:     Gtk.Label    = Gtk.Template.Child()
+    replay_button:   Gtk.Button   = Gtk.Template.Child()
+    state_icon:      Gtk.Image    = Gtk.Template.Child()
+    state_label:     Gtk.Label    = Gtk.Template.Child()
+    answer_grid:     Gtk.FlowBox  = Gtk.Template.Child()
+    correct_label:   Gtk.Label    = Gtk.Template.Child()
+    incorrect_label: Gtk.Label    = Gtk.Template.Child()
+    accuracy_label:  Gtk.Label    = Gtk.Template.Child()
+    skip_button:     Gtk.Button   = Gtk.Template.Child()
+
     def __init__(self, session: Session, settings: Gio.Settings):
-        super().__init__(orientation=Gtk.Orientation.VERTICAL, spacing=0)
+        super().__init__()
         self.session = session
         self.settings = settings
         self._answer_buttons: dict[int, Gtk.Button] = {}
         self._feedback_clear_id: int | None = None
 
-        self.stack = Gtk.Stack()
-        self.stack.set_transition_type(Gtk.StackTransitionType.CROSSFADE)
-        self.stack.set_vexpand(True)
-        self.stack.set_hexpand(True)
-        self.stack.add_named(self._build_welcome(), "welcome")
-        self.stack.add_named(self._build_practice(), "practice")
-        self.stack.set_visible_child_name("welcome")
-        self.append(self.stack)
+        # Welcome dropdown — Blueprint declares the widget; populate model here.
+        labels = [f"Level {lvl.number}: {lvl.name}" for lvl in LEVELS]
+        self.level_dropdown.set_model(Gtk.StringList.new(labels))
+        self.level_dropdown.set_selected(self._level_index(self.session.level.number))
+
+        self.level_label.set_text(
+            f"Level {self.session.level.number}: {self.session.level.name}"
+        )
+
+        self.welcome_start.connect("clicked", self._on_welcome_start)
+        self.replay_button.connect("clicked", lambda *_: session.replay_cadence())
+        self.skip_button.connect("clicked", lambda *_: session.skip())
+
+        # Practice page keyboard shortcuts (only active inside this widget).
+        controller = Gtk.ShortcutController()
+        controller.set_scope(Gtk.ShortcutScope.LOCAL)
+        controller.add_shortcut(self._make_shortcut("space", self._shortcut_replay))
+        controller.add_shortcut(self._make_shortcut("s", self._shortcut_skip))
+        self.add_controller(controller)
+
+        self._populate_answer_grid()
 
         session.connect("state-changed", self._on_state_changed)
         session.connect("answer-result", self._on_answer_result)
@@ -40,56 +77,12 @@ class PracticeView(Gtk.Box):
         self._update_buttons_sensitive(False)
         self._update_state_indicator("IDLE")
 
-    def _build_welcome(self) -> Gtk.Widget:
-        page = Adw.StatusPage(
-            icon_name="multimedia-audio-player",
-            title="Functional Ear Training",
-            description="Identify the note within an established key.",
-        )
-
-        body = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=18)
-        body.set_halign(Gtk.Align.CENTER)
-
-        labels = [f"Level {lvl.number}: {lvl.name}" for lvl in LEVELS]
-        self.level_dropdown = Gtk.DropDown.new_from_strings(labels)
-        self.level_dropdown.set_selected(self._level_index(self.session.level.number))
-
-        start = Gtk.Button(label="Start")
-        start.add_css_class("suggested-action")
-        start.add_css_class("pill")
-        start.set_halign(Gtk.Align.CENTER)
-        start.connect("clicked", self._on_welcome_start)
-
-        body.append(self.level_dropdown)
-        body.append(start)
-        page.set_child(body)
-        return page
-
     @staticmethod
     def _level_index(number: int) -> int:
         for i, lvl in enumerate(LEVELS):
             if lvl.number == number:
                 return i
         return 0
-
-    def _build_practice(self) -> Gtk.Widget:
-        box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=0)
-        box.set_margin_top(12)
-        box.set_margin_bottom(12)
-        box.set_margin_start(12)
-        box.set_margin_end(12)
-        box.append(self._build_top())
-        box.append(self._build_state_indicator())
-        box.append(self._build_answer_grid())
-        box.append(Gtk.Box(vexpand=True))
-        box.append(self._build_footer())
-
-        controller = Gtk.ShortcutController()
-        controller.set_scope(Gtk.ShortcutScope.LOCAL)
-        controller.add_shortcut(self._make_shortcut("space", self._shortcut_replay))
-        controller.add_shortcut(self._make_shortcut("s", self._shortcut_skip))
-        box.add_controller(controller)
-        return box
 
     @staticmethod
     def _make_shortcut(trigger_str: str, callback) -> Gtk.Shortcut:
@@ -121,61 +114,11 @@ class PracticeView(Gtk.Box):
         self.level_label.set_text(f"Level {lvl.number}: {lvl.name}")
         self.level_dropdown.set_selected(self._level_index(number))
 
-    def _build_top(self) -> Gtk.Widget:
-        box = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=12)
-        box.set_margin_bottom(12)
-
-        self.key_label = Gtk.Label(xalign=0)
-        self.key_label.add_css_class("title-3")
-        self.key_label.set_text(f"Key: C major")
-
-        self.level_label = Gtk.Label(xalign=1)
-        self.level_label.add_css_class("dim-label")
-        self.level_label.set_text(f"Level {self.session.level.number}: {self.session.level.name}")
-
-        self.replay_button = Gtk.Button(label="Replay cadence")
-        self.replay_button.set_icon_name("media-playlist-repeat-symbolic")
-        self.replay_button.add_css_class("flat")
-        self.replay_button.connect("clicked", lambda *_: self.session.replay_cadence())
-
-        box.append(self.key_label)
-        box.append(Gtk.Box(hexpand=True))
-        box.append(self.replay_button)
-        box.append(self.level_label)
-        return box
-
-    def _build_state_indicator(self) -> Gtk.Widget:
-        box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=6)
-        box.set_margin_top(24)
-        box.set_margin_bottom(24)
-        box.set_halign(Gtk.Align.CENTER)
-
-        self.state_icon = Gtk.Image.new_from_icon_name("media-playback-start-symbolic")
-        self.state_icon.set_pixel_size(48)
-        self.state_label = Gtk.Label(label="Ready")
-        self.state_label.add_css_class("title-2")
-
-        box.append(self.state_icon)
-        box.append(self.state_label)
-        return box
-
-    def _build_answer_grid(self) -> Gtk.Widget:
-        flow = Gtk.FlowBox()
-        flow.set_selection_mode(Gtk.SelectionMode.NONE)
-        flow.set_homogeneous(True)
-        flow.set_min_children_per_line(3)
-        flow.set_max_children_per_line(4)
-        flow.set_row_spacing(8)
-        flow.set_column_spacing(8)
-        self._answer_grid = flow
-        self._populate_answer_grid()
-        return flow
-
     def _populate_answer_grid(self) -> None:
-        child = self._answer_grid.get_first_child()
+        child = self.answer_grid.get_first_child()
         while child is not None:
-            self._answer_grid.remove(child)
-            child = self._answer_grid.get_first_child()
+            self.answer_grid.remove(child)
+            child = self.answer_grid.get_first_child()
         self._answer_buttons.clear()
 
         for degree in self.session.level.degrees:
@@ -186,32 +129,8 @@ class PracticeView(Gtk.Box):
             button.add_css_class("title-2")
             button.connect("clicked", self._on_answer_clicked, degree)
             self._answer_buttons[degree] = button
-            self._answer_grid.append(button)
+            self.answer_grid.append(button)
         self._update_buttons_sensitive(self.session.state == "AWAITING_ANSWER")
-
-    def _build_footer(self) -> Gtk.Widget:
-        box = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=12)
-        box.set_margin_top(12)
-
-        self.correct_label = Gtk.Label(label="✓ 0")
-        self.correct_label.add_css_class("success")
-        self.incorrect_label = Gtk.Label(label="✗ 0")
-        self.incorrect_label.add_css_class("error")
-        self.accuracy_label = Gtk.Label(label="—")
-        self.accuracy_label.add_css_class("dim-label")
-
-        self.skip_button = Gtk.Button(label="Skip")
-        self.skip_button.set_icon_name("media-skip-forward-symbolic")
-        self.skip_button.add_css_class("flat")
-        self.skip_button.connect("clicked", lambda *_: self.session.skip())
-
-        box.append(self.correct_label)
-        box.append(self.incorrect_label)
-        box.append(Gtk.Box(hexpand=True))
-        box.append(self.accuracy_label)
-        box.append(Gtk.Box(hexpand=True))
-        box.append(self.skip_button)
-        return box
 
     def _on_answer_clicked(self, _button: Gtk.Button, degree: int) -> None:
         self.session.submit_answer(degree)

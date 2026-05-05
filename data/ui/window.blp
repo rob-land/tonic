@@ -1,0 +1,33 @@
+using Gtk 4.0;
+using Adw 1;
+
+template $TonicWindow: Adw.ApplicationWindow {
+  default-width: 480;
+  default-height: 640;
+
+  content: Adw.ToolbarView {
+    [top]
+    Adw.HeaderBar {
+      title-widget: Adw.WindowTitle window_title {};
+
+      [end]
+      MenuButton {
+        icon-name: "open-menu-symbolic";
+        menu-model: primary_menu;
+        primary: true;
+        tooltip-text: "Main Menu";
+      }
+    }
+
+    content: Box content_box {
+      orientation: vertical;
+    };
+  };
+}
+
+menu primary_menu {
+  item {
+    label: "About Tonic";
+    action: "win.about";
+  }
+}

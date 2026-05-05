@@ -1,0 +1,151 @@
+using Gtk 4.0;
+using Adw 1;
+
+template $PracticeView: Box {
+  orientation: vertical;
+  spacing: 0;
+
+  Stack stack {
+    transition-type: crossfade;
+    vexpand: true;
+    hexpand: true;
+
+    StackPage {
+      name: "welcome";
+
+      child: Adw.StatusPage {
+        icon-name: "multimedia-audio-player";
+        title: "Functional Ear Training";
+        description: "Identify the note within an established key.";
+
+        child: Box {
+          orientation: vertical;
+          spacing: 18;
+          halign: center;
+
+          DropDown level_dropdown {}
+
+          Button welcome_start {
+            label: "Start";
+            halign: center;
+
+            styles ["suggested-action", "pill"]
+          }
+        };
+      };
+    }
+
+    StackPage {
+      name: "practice";
+
+      child: Box {
+        orientation: vertical;
+        margin-top: 12;
+        margin-bottom: 12;
+        margin-start: 12;
+        margin-end: 12;
+
+        Box {
+          orientation: horizontal;
+          spacing: 12;
+          margin-bottom: 12;
+
+          Label key_label {
+            xalign: 0;
+            label: "Key: C major";
+
+            styles ["title-3"]
+          }
+
+          Box {
+            hexpand: true;
+          }
+
+          Button replay_button {
+            label: "Replay cadence";
+            icon-name: "media-playlist-repeat-symbolic";
+
+            styles ["flat"]
+          }
+
+          Label level_label {
+            xalign: 1;
+
+            styles ["dim-label"]
+          }
+        }
+
+        Box {
+          orientation: vertical;
+          spacing: 6;
+          margin-top: 24;
+          margin-bottom: 24;
+          halign: center;
+
+          Image state_icon {
+            icon-name: "media-playback-start-symbolic";
+            pixel-size: 48;
+          }
+
+          Label state_label {
+            label: "Ready";
+
+            styles ["title-2"]
+          }
+        }
+
+        FlowBox answer_grid {
+          selection-mode: none;
+          homogeneous: true;
+          min-children-per-line: 3;
+          max-children-per-line: 4;
+          row-spacing: 8;
+          column-spacing: 8;
+        }
+
+        Box {
+          vexpand: true;
+        }
+
+        Box {
+          orientation: horizontal;
+          spacing: 12;
+          margin-top: 12;
+
+          Label correct_label {
+            label: "✓ 0";
+
+            styles ["success"]
+          }
+
+          Label incorrect_label {
+            label: "✗ 0";
+
+            styles ["error"]
+          }
+
+          Box {
+            hexpand: true;
+          }
+
+          Label accuracy_label {
+            label: "—";
+
+            styles ["dim-label"]
+          }
+
+          Box {
+            hexpand: true;
+          }
+
+          Button skip_button {
+            label: "Skip";
+            icon-name: "media-skip-forward-symbolic";
+
+            styles ["flat"]
+          }
+        }
+      };
+    }
+  }
+}

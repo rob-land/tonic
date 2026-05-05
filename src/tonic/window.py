@@ -1,3 +1,5 @@
+import os
+
 from gi.repository import Adw, Gio, Gtk
 
 from tonic import APP_NAME, VERSION
@@ -5,38 +7,31 @@ from tonic.practice_view import PracticeView
 from tonic.progress.session import Session
 
 
+_UI_DIR = os.path.normpath(
+    os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "data", "ui")
+)
+
+
+@Gtk.Template(filename=os.path.join(_UI_DIR, "window.ui"))
 class TonicWindow(Adw.ApplicationWindow):
+    __gtype_name__ = "TonicWindow"
+
+    window_title: Adw.WindowTitle = Gtk.Template.Child()
+    content_box: Gtk.Box = Gtk.Template.Child()
+
     def __init__(self, application, session: Session, settings: Gio.Settings):
         super().__init__(application=application)
         self.session = session
         self.settings = settings
         self.set_title(APP_NAME)
-        self.set_default_size(480, 640)
+        self.window_title.set_title(APP_NAME)
 
         about_action = Gio.SimpleAction.new("about", None)
         about_action.connect("activate", self._on_about)
         self.add_action(about_action)
 
-        toolbar = Adw.ToolbarView()
-        header = Adw.HeaderBar()
-        header.set_title_widget(Adw.WindowTitle(title=APP_NAME))
-
-        menu = Gio.Menu()
-        menu.append(f"About {APP_NAME}", "win.about")
-        menu_button = Gtk.MenuButton(
-            icon_name="open-menu-symbolic",
-            menu_model=menu,
-            primary=True,
-            tooltip_text="Main Menu",
-        )
-        header.pack_end(menu_button)
-
-        toolbar.add_top_bar(header)
-
         self.practice_view = PracticeView(session, settings)
-        toolbar.set_content(self.practice_view)
-
-        self.set_content(toolbar)
+        self.content_box.append(self.practice_view)
 
         self.connect("close-request", self._on_close)
 

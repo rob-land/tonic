@@ -18,11 +18,12 @@ src/tonic/
   audio/    theory.py (cadence, resolution, solfege), exercises.py (Levels 1–5), synth.py
   progress/ session.py (state machine; GObject signals), store.py (SQLite)
 data/       land.rob.Tonic.gschema.xml, land.rob.Tonic.desktop
+data/ui/    *.blp Blueprint UI templates (compiled to .ui at run time)
 scripts/    db_healthcheck.py
-run.sh      compiles the GSettings schema, sets PYTHONPATH=src + GSETTINGS_SCHEMA_DIR, launches python3 -m tonic
+run.sh      compiles .blp -> .ui and the GSettings schema, sets PYTHONPATH=src + GSETTINGS_SCHEMA_DIR, launches python3 -m tonic
 ```
 
-Still deferred per roadmap: `po/`, `meson.build`, GResource UI files, stats_view, preferences, `util/async_glue.py`, app icon SVGs, AppStream metainfo, Flatpak manifest.
+Still deferred per roadmap: `po/`, `meson.build`, GResource bundle, stats_view, preferences, `util/async_glue.py`, app icon SVGs, AppStream metainfo, Flatpak manifest.
 
 Remote: `ssh://git@codeberg.org/robland/Tonic.git` (branch `main`).
 
@@ -41,13 +42,13 @@ Keyboard: **Space** replays cadence, **S** skips, **Ctrl+Q** quits. Hamburger me
 - **v0.1 walking skeleton — done.**
 - **v0.2 — mostly done.** Levels 1–5 in `exercises.LEVELS`, GSettings (`current-level`), auto-advance prompt, SQLite store wired into the app lifecycle. Welcome StatusPage + primary menu + About dialog landed as a HIG polish pass.
 - **v0.2 remaining:** none of the original roadmap items left; possible nice-to-haves (instrument/tempo settings, key auto/random) belong to v0.3.
-- **Next per roadmap:** v0.3 — stats view, full preferences window, AdwBreakpoint for Phosh, solfege ↔ numbers toggle, `.ui` XML + GResource. Then v0.4 minor/chromatic, v1.0 Flathub.
+- **Next per roadmap:** v0.3 — stats view, full preferences window, AdwBreakpoint for Phosh, solfege ↔ numbers toggle. Then v0.4 minor/chromatic, v1.0 Flathub.
 
 When the user asks to "implement X," check where X sits on the roadmap and scope to the next open milestone — not the whole design.
 
 ## Conventions
 
-- UI is currently constructed programmatically in Python. `.ui` XML + GResource is a v0.3 polish task; don't introduce it earlier just because the design mentions it.
+- UI is defined in Blueprint files under `data/ui/*.blp`. `run.sh` compiles them to `.ui` before launch; the Python classes use `@Gtk.Template(filename=…)` to load them. The compiled `.ui` files are gitignored. There is no GResource bundle yet — that arrives with the Meson/Flatpak packaging in a later milestone.
 - Audio scheduling goes through `Session._schedule()` (GLib timeouts, cancellable). Don't sleep or block the main loop.
 - The `Session` is a `GObject.GObject` with signals: `state-changed`, `answer-result`, `score-changed`, `round-ready`, `round-complete(degree, user_answer, correct, attempts_count)`, `level-changed(int)`, `advance-suggested(int)`. UI subscribes; session never imports UI; `main.py` wires `round-complete`/`level-changed` into the SQLite `Store`.
 - Pedagogy decisions (resolution-after-correct-only, block-chord cadence, etc.) follow DESIGN.md §8 tentative answers. If you're tempted to change one, check that section first.

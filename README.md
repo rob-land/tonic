@@ -40,7 +40,8 @@ pip install --user pyfluidsynth
 ./run.sh
 ```
 
-`run.sh` compiles the GSettings schema, sets `PYTHONPATH=src` and
+`run.sh` compiles the Blueprint UI templates and the GSettings schema,
+sets `PYTHONPATH=src` and
 `GSETTINGS_SCHEMA_DIR`, and launches `python3 -m tonic`.
 
 Override the soundfont with `TONIC_SOUNDFONT=/path/to.sf2`.
@@ -61,11 +62,12 @@ src/tonic/
   audio/      theory, exercises, synth
   progress/   session (state machine), store (SQLite)
 data/         GSettings schema, .desktop file
+data/ui/      *.blp Blueprint UI templates
 scripts/      db_healthcheck.py
 run.sh        dev launcher
 ```
 
-Still deferred per roadmap: `po/`, `meson.build`, GResource UI files,
+Still deferred per roadmap: `po/`, `meson.build`, GResource bundle,
 stats view, preferences window, AppStream metainfo, Flatpak manifest.
 
 ## More
