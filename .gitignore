@@ -10,6 +10,9 @@ __pycache__/
 # Build artifacts
 _build/
 _install/
+_flatpak/
+_flatpak_x86_64/
+_flatpak_aarch64/
 .flatpak-builder/
 repo/
 *.flatpak
