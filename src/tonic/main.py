@@ -7,7 +7,7 @@ gi.require_version("Adw", "1")
 
 from gi.repository import Adw, Gio  # noqa: E402
 
-from tonic import APP_ID  # noqa: E402
+from tonic.const import APP_ID  # noqa: E402
 from tonic.audio.synth import Synth  # noqa: E402
 from tonic.progress.session import Session  # noqa: E402
 from tonic.progress.store import Store  # noqa: E402

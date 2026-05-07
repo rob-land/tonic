@@ -1,6 +1,6 @@
 from gi.repository import Adw, Gio, Gtk
 
-from tonic import APP_NAME, VERSION
+from tonic.const import APP_NAME, VERSION
 from tonic.practice_view import PracticeView
 from tonic.progress.session import Session
 
