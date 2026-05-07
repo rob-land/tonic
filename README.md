@@ -4,11 +4,6 @@ A functional ear-training app for GNOME desktop and Linux Mobile.
 Teaches relative pitch via the Benbassat method: cadence → note →
 identify scale degree → resolution.
 
-> ⚠️ **Honest disclosure**: Every line of code in this project was
-> written by [Claude.ai](https://claude.ai) (Anthropic's AI assistant).
-> I apologise in advance for the AI slop. Pull requests that fix the
-> inevitable weird decisions are very welcome.
-
 ---
 
 ## What it does
@@ -32,6 +27,13 @@ advance.
   `$XDG_DATA_HOME/tonic/progress.db`
 - **App ID**: `land.rob.Tonic`
 - **License**: GPL-3.0-or-later
+
+## How it was made
+
+> ⚠️ **Honest disclosure**: Every line of code in this project was written
+> by [Claude.ai](https://claude.ai) (Anthropic's AI assistant). I apologise
+> in advance for the AI slop. Pull requests that fix the inevitable weird
+> decisions are very welcome.
 
 ## Run
 
