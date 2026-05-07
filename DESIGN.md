@@ -76,7 +76,7 @@ Solfege is the default because it maps cleanly to the resolution melodies (which
 
 - **Language:** Python 3 with PyGObject. (Same stack as Clicker — proven, packageable, fast iteration. Rust is an option later if performance demands it; for an audio-light app it doesn't.)
 - **UI:** GTK 4, libadwaita 1.5+
-- **Audio:** FluidSynth via `pyfluidsynth`, with a bundled GM SoundFont (FluidR3_GM, GPL-compatible).
+- **Audio:** FluidSynth via `pyfluidsynth`, with a bundled GM SoundFont (GeneralUser GS, public domain).
 - **Build system:** Meson + Ninja
 - **Resources:** GResource for UI XML and icons
 - **Settings:** GSettings (`land.rob.Tonic.gschema.xml`)
@@ -94,7 +94,7 @@ tonic/
 │   ├── land.rob.Tonic.desktop.in
 │   ├── land.rob.Tonic.metainfo.xml.in
 │   ├── icons/
-│   ├── soundfonts/FluidR3_GM.sf2
+│   ├── soundfonts/GeneralUser-GS.sf2  (bundled by the Flatpak manifest, not committed)
 │   └── resources/
 │       ├── window.ui
 │       ├── practice_view.ui
@@ -137,7 +137,7 @@ Why FluidSynth over GStreamer's `audiotestsrc`:
 - Soundfonts are swappable — power users can drop in their own `.sf2`.
 - Cross-platform within Flatpak runtime; PipeWire portal handles the host audio.
 
-The bundled SoundFont adds ~140 MB to the Flatpak. We ship a *minimal* extracted soundfont (piano + a few orchestral patches, ~15 MB) by default and offer the full FluidR3_GM as an optional download.
+The bundled SoundFont (GeneralUser GS, public domain, ~30 MB) is downloaded by `flatpak-builder` from a pinned commit on `mrbumpy409/GeneralUser-GS` and installed to `/app/share/soundfonts/`. Tonic plays one note at a time for ear training, so a 30 MB GM soundfont is plenty without resorting to the 140 MB FluidR3 — and the public-domain license keeps redistribution unambiguous.
 
 ### State machine
 

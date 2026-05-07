@@ -3,6 +3,8 @@ import os
 import fluidsynth
 
 DEFAULT_SOUNDFONT_CANDIDATES = (
+    "/app/share/soundfonts/GeneralUser-GS.sf2",
+    "/usr/share/soundfonts/GeneralUser-GS.sf2",
     "/usr/share/soundfonts/FluidR3_GM.sf2",
     "/usr/share/soundfonts/default.sf2",
     "/usr/share/sounds/sf2/default.sf2",

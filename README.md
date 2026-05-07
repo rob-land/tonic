@@ -27,7 +27,7 @@ advance.
 
 - **Language**: Python 3.10+
 - **UI toolkit**: GTK 4 + libadwaita 1 (PyGObject)
-- **Audio**: FluidSynth via `pyfluidsynth`, with `FluidR3_GM.sf2`
+- **Audio**: FluidSynth via `pyfluidsynth`, with `GeneralUser-GS.sf2` (bundled by the Flatpak; host installs auto-find common GM soundfonts under `/usr/share/`)
 - **Storage**: GSettings (current level), SQLite (sessions/attempts) at
   `$XDG_DATA_HOME/tonic/progress.db`
 - **App ID**: `land.rob.Tonic`

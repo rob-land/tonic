@@ -4,7 +4,6 @@
   "runtime-version": "50",
   "sdk": "org.gnome.Sdk",
   "command": "tonic",
-  "x-todo-fluidsynth": "Bundle FluidSynth + a General-MIDI soundfont so the Flatpak runs without the host /usr/share/soundfonts. The GNOME 50 SDK does not ship libfluidsynth; until that module lands, this manifest builds the app but the synth fails to initialise inside the sandbox.",
   "finish-args": [
     "--share=ipc",
     "--socket=fallback-x11",
@@ -31,6 +30,40 @@
           "type": "git",
           "url": "https://gitlab.gnome.org/jwestman/blueprint-compiler.git",
           "tag": "v0.16.0"
+        }
+      ]
+    },
+    {
+      "name": "fluidsynth",
+      "buildsystem": "cmake-ninja",
+      "config-opts": [
+        "-DCMAKE_BUILD_TYPE=Release",
+        "-Denable-readline=OFF",
+        "-Denable-sdl2=OFF"
+      ],
+      "cleanup": [
+        "/bin",
+        "/share/man"
+      ],
+      "sources": [
+        {
+          "type": "archive",
+          "url": "https://github.com/FluidSynth/fluidsynth/archive/refs/tags/v2.5.4.tar.gz",
+          "sha256": "72f5720328fe44e2e5c67813885f0a6b4b004d048bd2eeeb0c0064074ebff530"
+        }
+      ]
+    },
+    {
+      "name": "soundfont-generaluser-gs",
+      "buildsystem": "simple",
+      "build-commands": [
+        "install -Dm644 GeneralUser-GS.sf2 /app/share/soundfonts/GeneralUser-GS.sf2"
+      ],
+      "sources": [
+        {
+          "type": "file",
+          "url": "https://raw.githubusercontent.com/mrbumpy409/GeneralUser-GS/684543d5e5efaef08d02be50dcda8d552478fa60/GeneralUser-GS.sf2",
+          "sha256": "9575028c7a1f589f5770fccc8cff2734566af40cd26ed836944e9a5152688cfe"
         }
       ]
     },
