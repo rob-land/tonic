@@ -25,7 +25,7 @@ advance.
 - **Audio**: FluidSynth via `pyfluidsynth`, with `GeneralUser-GS.sf2` (bundled by the Flatpak; host installs auto-find common GM soundfonts under `/usr/share/`)
 - **Storage**: GSettings (current level), SQLite (sessions/attempts) at
   `$XDG_DATA_HOME/tonic/progress.db`
-- **App ID**: `land.rob.Tonic`
+- **App ID**: `land.rob.tonic`
 - **License**: GPL-3.0-or-later
 
 ## How it was made
@@ -66,8 +66,8 @@ build-all.sh                 Multi-arch flatpak driver
 fix-flatpak-deps.py          Tarball -> wheel patcher
 data/
   meson.build
-  land.rob.Tonic.gschema.xml
-  land.rob.Tonic.desktop.in, land.rob.Tonic.metainfo.xml.in
+  land.rob.tonic.gschema.xml
+  land.rob.tonic.desktop.in, land.rob.tonic.metainfo.xml.in
   ui/*.blp                   Blueprint templates -> .ui at build
 po/                          Translation infrastructure
 src/tonic/

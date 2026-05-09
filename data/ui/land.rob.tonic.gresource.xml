@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <gresources>
-  <gresource prefix="/land/rob/Tonic">
+  <gresource prefix="/land/rob/tonic">
     <file preprocess="xml-stripblanks" alias="ui/window.ui">window.ui</file>
     <file preprocess="xml-stripblanks" alias="ui/practice-view.ui">practice-view.ui</file>
   </gresource>

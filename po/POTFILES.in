@@ -1,5 +1,5 @@
-data/land.rob.Tonic.desktop.in
-data/land.rob.Tonic.metainfo.xml.in
+data/land.rob.tonic.desktop.in
+data/land.rob.tonic.metainfo.xml.in
 data/ui/window.blp
 data/ui/practice-view.blp
 src/tonic/window.py

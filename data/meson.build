@@ -1,6 +1,6 @@
 desktop_file = i18n.merge_file(
-  input:  'land.rob.Tonic.desktop.in',
-  output: 'land.rob.Tonic.desktop',
+  input:  'land.rob.tonic.desktop.in',
+  output: 'land.rob.tonic.desktop',
   type:   'desktop',
   po_dir: '../po',
   install: true,
@@ -13,8 +13,8 @@ if desktop_utils.found()
 endif
 
 appstream_file = i18n.merge_file(
-  input:  'land.rob.Tonic.metainfo.xml.in',
-  output: 'land.rob.Tonic.metainfo.xml',
+  input:  'land.rob.tonic.metainfo.xml.in',
+  output: 'land.rob.tonic.metainfo.xml',
   po_dir: '../po',
   install: true,
   install_dir: datadir / 'metainfo',
@@ -30,16 +30,16 @@ if appstream_util.found()
 endif
 
 install_data(
-  'land.rob.Tonic.gschema.xml',
+  'land.rob.tonic.gschema.xml',
   install_dir: datadir / 'glib-2.0' / 'schemas',
 )
 
 install_data(
-  'icons/hicolor/scalable/apps/land.rob.Tonic.svg',
+  'icons/hicolor/scalable/apps/land.rob.tonic.svg',
   install_dir: datadir / 'icons' / 'hicolor' / 'scalable' / 'apps',
 )
 install_data(
-  'icons/hicolor/symbolic/apps/land.rob.Tonic-symbolic.svg',
+  'icons/hicolor/symbolic/apps/land.rob.tonic-symbolic.svg',
   install_dir: datadir / 'icons' / 'hicolor' / 'symbolic' / 'apps',
 )
 

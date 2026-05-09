@@ -33,12 +33,12 @@ jobs:
       - name: Build flatpak (x86_64)
         run: |
           flatpak-builder --user --repo=repo --force-clean _flatpak \
-            build-aux/flatpak/land.rob.Tonic.json
+            build-aux/flatpak/land.rob.tonic.json
 
       - name: Bundle
         run: |
           flatpak build-bundle --arch=x86_64 repo \
-            tonic-x86_64.flatpak land.rob.Tonic
+            tonic-x86_64.flatpak land.rob.tonic
 
       - name: Upload bundle as artifact
         uses: actions/upload-artifact@v4

@@ -23,25 +23,25 @@ modules; the launcher (`<project>.in`) is the single declaration site.
 
 - Python 3 + PyGObject (GTK 4 + libadwaita 1)
 - FluidSynth via `pyfluidsynth` (`pip install --user pyfluidsynth`); the Flatpak bundles `GeneralUser-GS.sf2` at `/app/share/soundfonts/`. For host installs, auto-finds common GM soundfont paths under `/usr/share/`. Override with `TONIC_SOUNDFONT=/path/to.sf2`.
-- App ID: `land.rob.Tonic`. License: GPL-3.0-or-later.
+- App ID: `land.rob.tonic`. License: GPL-3.0-or-later.
 
 ## Layout (current — mid-v0.2)
 
 ```
 meson.build                  Root build (APP_ID, conf, py_conf, subdirs)
 build-aux/flatpak/
-  land.rob.Tonic.json        Flatpak manifest (bundles fluidsynth + GeneralUser-GS)
+  land.rob.tonic.json        Flatpak manifest (bundles fluidsynth + GeneralUser-GS)
 build-all.sh                 Multi-arch flatpak driver
 fix-flatpak-deps.py          Tarball -> wheel patcher
 requirements.txt             Python runtime deps (pyfluidsynth)
 data/
   meson.build
-  land.rob.Tonic.gschema.xml
-  land.rob.Tonic.desktop.in  i18n.merge_file -> .desktop
-  land.rob.Tonic.metainfo.xml.in
+  land.rob.tonic.gschema.xml
+  land.rob.tonic.desktop.in  i18n.merge_file -> .desktop
+  land.rob.tonic.metainfo.xml.in
   ui/
     meson.build              blueprint-compiler + gnome.compile_resources
-    land.rob.Tonic.gresource.xml
+    land.rob.tonic.gresource.xml
     *.blp                    Blueprint UI templates
 po/
   LINGUAS, POTFILES.in, meson.build (no translations yet)
@@ -59,7 +59,7 @@ run.sh                       Dev launcher: meson install + run from _install/
 
 Still deferred per roadmap: stats_view, preferences, `util/async_glue.py`.
 
-App icons exist as placeholder SVGs at `data/icons/hicolor/{scalable,symbolic}/apps/land.rob.Tonic*.svg` — replace with proper Adwaita-style assets before shipping.
+App icons exist as placeholder SVGs at `data/icons/hicolor/{scalable,symbolic}/apps/land.rob.tonic*.svg` — replace with proper Adwaita-style assets before shipping.
 
 Remote: `ssh://git@codeberg.org/robland/Tonic.git` (branch `main`).
 
@@ -87,8 +87,8 @@ When the user asks to "implement X," check where X sits on the roadmap and scope
 - UI is defined in Blueprint files under `data/ui/*.blp`. Meson's
   `blueprint-compiler` custom_target compiles them to `.ui` and
   `gnome.compile_resources` bundles those into
-  `share/tonic/land.rob.Tonic.gresource`. Templates load via
-  `@Gtk.Template(resource_path="/land/rob/Tonic/ui/<name>.ui")`.
+  `share/tonic/land.rob.tonic.gresource`. Templates load via
+  `@Gtk.Template(resource_path="/land/rob/tonic/ui/<name>.ui")`.
 - `tonic.in` and `const.py.in` are Meson-substituted at build time;
   the launcher loads the GResource and execs the package. Don't
   hard-code paths in Python — use `tonic.const`.

@@ -10,7 +10,7 @@ i18n   = import('i18n')
 gnome  = import('gnome')
 python = import('python').find_installation('python3')
 
-application_id = 'land.rob.Tonic'
+application_id = 'land.rob.tonic'
 prefix     = get_option('prefix')
 bindir     = prefix / get_option('bindir')
 datadir    = prefix / get_option('datadir')

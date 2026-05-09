@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <component type="desktop-application">
-  <id>land.rob.Tonic</id>
+  <id>land.rob.tonic</id>
   <metadata_license>CC0-1.0</metadata_license>
   <project_license>GPL-3.0-or-later</project_license>
   <name>Tonic</name>
@@ -21,7 +21,7 @@
       <li>Adaptive layout for desktop and mobile</li>
     </ul>
   </description>
-  <launchable type="desktop-id">land.rob.Tonic.desktop</launchable>
+  <launchable type="desktop-id">land.rob.tonic.desktop</launchable>
   <developer_name>Rob</developer_name>
   <url type="homepage">https://codeberg.org/robland/Tonic</url>
   <url type="bugtracker">https://codeberg.org/robland/Tonic/issues</url>

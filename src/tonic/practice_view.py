@@ -14,7 +14,7 @@ STATE_LABELS = {
 }
 
 
-@Gtk.Template(resource_path="/land/rob/Tonic/ui/practice-view.ui")
+@Gtk.Template(resource_path="/land/rob/tonic/ui/practice-view.ui")
 class PracticeView(Gtk.Box):
     __gtype_name__ = "PracticeView"
 

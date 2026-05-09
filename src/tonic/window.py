@@ -5,7 +5,7 @@ from tonic.practice_view import PracticeView
 from tonic.progress.session import Session
 
 
-@Gtk.Template(resource_path="/land/rob/Tonic/ui/window.ui")
+@Gtk.Template(resource_path="/land/rob/tonic/ui/window.ui")
 class TonicWindow(Adw.ApplicationWindow):
     __gtype_name__ = "TonicWindow"
 

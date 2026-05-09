@@ -3,7 +3,7 @@
 A GTK4/libadwaita functional ear training application for GNOME desktop and Linux Mobile.
 
 **Working name:** Tonic
-**Suggested app ID:** `land.rob.Tonic`
+**Suggested app ID:** `land.rob.tonic`
 **License:** GPL-3.0-or-later
 **Status:** Design phase
 
@@ -79,7 +79,7 @@ Solfege is the default because it maps cleanly to the resolution melodies (which
 - **Audio:** FluidSynth via `pyfluidsynth`, with a bundled GM SoundFont (GeneralUser GS, public domain).
 - **Build system:** Meson + Ninja
 - **Resources:** GResource for UI XML and icons
-- **Settings:** GSettings (`land.rob.Tonic.gschema.xml`)
+- **Settings:** GSettings (`land.rob.tonic.gschema.xml`)
 - **Persistence:** SQLite via stdlib `sqlite3`, stored in `GLib.get_user_data_dir()`
 - **Packaging:** Flatpak (`org.gnome.Platform//50`), with aarch64 build for Linux Mobile
 - **i18n:** gettext
@@ -90,9 +90,9 @@ Solfege is the default because it maps cleanly to the resolution melodies (which
 tonic/
 ├── meson.build
 ├── data/
-│   ├── land.rob.Tonic.gschema.xml.in
-│   ├── land.rob.Tonic.desktop.in
-│   ├── land.rob.Tonic.metainfo.xml.in
+│   ├── land.rob.tonic.gschema.xml.in
+│   ├── land.rob.tonic.desktop.in
+│   ├── land.rob.tonic.metainfo.xml.in
 │   ├── icons/
 │   ├── soundfonts/GeneralUser-GS.sf2  (bundled by the Flatpak manifest, not committed)
 │   └── resources/
@@ -224,7 +224,7 @@ Simple AdwNavigationPage with:
 ### GSettings (preferences)
 
 ```
-land.rob.Tonic
+land.rob.tonic
   ├── current-level         (int, default 1)
   ├── current-key            (string, default "auto")
   ├── instrument            (string, default "piano")

@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <schemalist>
-  <schema id="land.rob.Tonic" path="/land/rob/Tonic/">
+  <schema id="land.rob.tonic" path="/land/rob/tonic/">
     <key name="current-level" type="i">
       <default>1</default>
       <range min="1" max="5"/>
