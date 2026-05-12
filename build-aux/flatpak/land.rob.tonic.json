@@ -38,6 +38,7 @@
       "buildsystem": "cmake-ninja",
       "config-opts": [
         "-DCMAKE_BUILD_TYPE=Release",
+        "-DCMAKE_INSTALL_LIBDIR=lib",
         "-Denable-readline=OFF",
         "-Denable-sdl2=OFF"
       ],
