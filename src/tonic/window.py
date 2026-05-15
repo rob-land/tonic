@@ -3,6 +3,7 @@ from gi.repository import Adw, Gio, Gtk
 from tonic.const import APP_NAME, VERSION
 from tonic.practice_view import PracticeView
 from tonic.progress.session import Session
+from tonic.stats_view import StatsDialog
 
 
 @Gtk.Template(resource_path="/land/rob/tonic/ui/window.ui")
@@ -23,10 +24,24 @@ class TonicWindow(Adw.ApplicationWindow):
         about_action.connect("activate", self._on_about)
         self.add_action(about_action)
 
+        stats_action = Gio.SimpleAction.new("stats", None)
+        stats_action.connect("activate", self._on_stats)
+        self.add_action(stats_action)
+
         self.practice_view = PracticeView(session, settings)
         self.content_box.append(self.practice_view)
 
         self.connect("close-request", self._on_close)
+
+    def _on_stats(self, *_):
+        # The store hangs off the application — same instance the
+        # session writes attempts through, so the dialog reflects
+        # whatever was recorded right up to the current round.
+        app = self.get_application()
+        store = getattr(app, "store", None)
+        if store is None:
+            return
+        StatsDialog(store).present(self)
 
     def _on_about(self, *_):
         about = Adw.AboutDialog(

@@ -84,3 +84,116 @@ class Store:
 
     def close(self) -> None:
         self.conn.close()
+
+    # ------------------------------------------------------------------
+    # Stats queries
+    #
+    # All accuracy figures use **first-attempt only** scoring (the same
+    # rule that drives the on-screen score) — keep this consistent with
+    # `practice_view`/`session.py` or the stats page will quietly tell
+    # users a different story than they see during a round.
+    # ------------------------------------------------------------------
+
+    def overall_stats(self) -> dict:
+        """Total rounds, first-attempt accuracy, total practice seconds."""
+        cur = self.conn.execute(
+            """
+            SELECT
+                COUNT(*)                                          AS rounds,
+                COUNT(*) FILTER (WHERE attempts_count = 1)        AS first,
+                SUM(correct) FILTER (WHERE attempts_count = 1)    AS first_correct
+              FROM attempts
+            """
+        )
+        row = cur.fetchone() or (0, 0, 0)
+        rounds = row[0] or 0
+        first  = row[1] or 0
+        first_correct = row[2] or 0
+        accuracy = (first_correct / first * 100.0) if first else 0.0
+
+        dur = self.conn.execute(
+            "SELECT COALESCE(SUM(duration_seconds), 0) FROM sessions"
+        ).fetchone()
+        seconds = (dur[0] if dur else 0) or 0
+        return {
+            "rounds":      rounds,
+            "accuracy":    accuracy,
+            "seconds":     seconds,
+            "sessions":    self.conn.execute("SELECT COUNT(*) FROM sessions").fetchone()[0],
+        }
+
+    def by_degree(self) -> list[dict]:
+        """First-attempt accuracy per scale degree (1..7)."""
+        cur = self.conn.execute(
+            """
+            SELECT scale_degree,
+                   COUNT(*) FILTER (WHERE attempts_count = 1)     AS first,
+                   SUM(correct) FILTER (WHERE attempts_count = 1) AS first_correct
+              FROM attempts
+             GROUP BY scale_degree
+             ORDER BY scale_degree
+            """
+        )
+        out = []
+        for degree, first, first_correct in cur.fetchall():
+            first = first or 0
+            first_correct = first_correct or 0
+            out.append({
+                "degree":   degree,
+                "first":    first,
+                "correct":  first_correct,
+                "accuracy": (first_correct / first * 100.0) if first else 0.0,
+            })
+        return out
+
+    def by_level(self) -> list[dict]:
+        """Rounds and first-attempt accuracy per level."""
+        cur = self.conn.execute(
+            """
+            SELECT s.level                                         AS level,
+                   COUNT(a.id)                                     AS rounds,
+                   COUNT(*) FILTER (WHERE a.attempts_count = 1)    AS first,
+                   SUM(a.correct) FILTER (WHERE a.attempts_count = 1) AS first_correct
+              FROM sessions s
+              LEFT JOIN attempts a ON a.session_id = s.id
+             GROUP BY s.level
+             ORDER BY s.level
+            """
+        )
+        out = []
+        for level, rounds, first, first_correct in cur.fetchall():
+            rounds = rounds or 0
+            first = first or 0
+            first_correct = first_correct or 0
+            out.append({
+                "level":    level,
+                "rounds":   rounds,
+                "accuracy": (first_correct / first * 100.0) if first else 0.0,
+            })
+        return out
+
+    def daily(self, days: int = 7) -> list[dict]:
+        """Per-day rounds and accuracy for the last `days` days,
+        most recent first."""
+        cur = self.conn.execute(
+            f"""
+            SELECT date(timestamp)                                 AS day,
+                   COUNT(*)                                        AS rounds,
+                   COUNT(*) FILTER (WHERE attempts_count = 1)      AS first,
+                   SUM(correct) FILTER (WHERE attempts_count = 1)  AS first_correct
+              FROM attempts
+             WHERE timestamp >= date('now', '-{int(days)} days')
+             GROUP BY day
+             ORDER BY day DESC
+            """
+        )
+        out = []
+        for day, rounds, first, first_correct in cur.fetchall():
+            first = first or 0
+            first_correct = first_correct or 0
+            out.append({
+                "day":      day,
+                "rounds":   rounds or 0,
+                "accuracy": (first_correct / first * 100.0) if first else 0.0,
+            })
+        return out

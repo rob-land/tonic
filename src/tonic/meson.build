@@ -22,6 +22,7 @@ python.install_sources(
     'main.py',
     'window.py',
     'practice_view.py',
+    'stats_view.py',
   ),
   subdir: meson.project_name(),
 )
