@@ -65,6 +65,10 @@ class Session(GObject.GObject):
     def set_level(self, number: int) -> None:
         self._cancel_pending()
         self.synth.all_off()
+        # Mid-cadence level change otherwise leaves us stuck in
+        # PLAYING_CADENCE and the answer grid disabled until the next
+        # round starts.
+        self.set_state("IDLE")
         self.level = get_level(number)
         self.current_degree = None
         self.previous_degree = None
@@ -139,9 +143,15 @@ class Session(GObject.GObject):
         self.synth.all_off()
 
     def _cancel_pending(self) -> None:
-        while self._pending:
-            src_id = self._pending.pop()
-            GLib.source_remove(src_id)
+        # Snapshot-then-clear so a wrapper firing concurrently doesn't
+        # mutate the list mid-iteration; ignore already-removed source
+        # ids (the wrapper's finally branch may have just popped them).
+        pending, self._pending = self._pending, []
+        for src_id in pending:
+            try:
+                GLib.source_remove(src_id)
+            except Exception:
+                pass
 
     def _schedule(self, delay_ms: int, fn) -> None:
         def wrapper(*_):
