@@ -4,7 +4,6 @@ from tonic.audio import theory
 from tonic.audio.exercises import LEVELS, get_level
 from tonic.progress.session import Session
 
-
 STATE_LABELS = {
     "IDLE": ("media-playback-start-symbolic", "Ready"),
     "PLAYING_CADENCE": ("audio-x-generic-symbolic", "Establishing key…"),

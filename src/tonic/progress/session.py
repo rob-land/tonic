@@ -4,7 +4,6 @@ from tonic.audio import theory
 from tonic.audio.exercises import LEVELS, Level, get_level, pick_degree
 from tonic.audio.synth import Synth
 
-
 CADENCE_TEMPO_BPM = 80
 NOTE_VELOCITY = 80
 CHORD_VELOCITY = 65

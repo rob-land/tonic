@@ -2,12 +2,11 @@
 
 from gi.repository import Adw, Gio
 
-from tonic.const import APP_ID
 from tonic.audio.synth import Synth
+from tonic.const import APP_ID
 from tonic.progress.session import Session
 from tonic.progress.store import Store
 from tonic.window import TonicWindow
-
 
 PRACTICE_KEY = "C major"
 

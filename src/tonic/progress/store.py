@@ -4,7 +4,6 @@ from pathlib import Path
 
 from gi.repository import GLib
 
-
 SCHEMA = """
 CREATE TABLE IF NOT EXISTS sessions (
   id INTEGER PRIMARY KEY,

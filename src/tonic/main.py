@@ -1,7 +1,7 @@
 import sys
 
-from tonic.logging_setup import configure_logging
 from tonic.application import TonicApplication
+from tonic.logging_setup import configure_logging
 
 
 def main(argv=None):

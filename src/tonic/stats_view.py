@@ -17,7 +17,6 @@ from gi.repository import Adw, Gtk
 
 from tonic.progress.store import Store
 
-
 _DEGREE_NAMES = {
     1: "Do",
     2: "Re",
