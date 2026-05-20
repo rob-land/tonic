@@ -1,9 +1,11 @@
 import sys
 
+from tonic.logging_setup import configure_logging
 from tonic.application import TonicApplication
 
 
 def main(argv=None):
+    configure_logging()
     app = TonicApplication()
     return app.run(argv if argv is not None else sys.argv)
 

@@ -19,6 +19,7 @@ python.install_sources(
   files(
     '__init__.py',
     'application.py',
+    'logging_setup.py',
     'main.py',
     'window.py',
     'practice_view.py',
